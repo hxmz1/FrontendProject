@@ -5,7 +5,7 @@ import org.example.tp1.repositories.SupplierRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/suppliers")
 public class SupplierController {

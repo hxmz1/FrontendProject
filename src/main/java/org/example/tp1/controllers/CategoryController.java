@@ -5,7 +5,7 @@ import org.example.tp1.repositories.CategoryRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/categories")
 public class CategoryController {

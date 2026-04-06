@@ -9,7 +9,7 @@ import org.example.tp1.repositories.SupplierRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/products")
 public class ProductController {
@@ -26,7 +26,7 @@ public class ProductController {
         this.supplierRepository = supplierRepository;
     }
 
-    // ✅ CREATE avec category seulement
+
     @PostMapping("/{categoryId}")
     public Product createWithCategory(@PathVariable Long categoryId,
                                       @RequestBody Product product) {
@@ -38,7 +38,7 @@ public class ProductController {
         return productRepository.save(product);
     }
 
-    // ✅ CREATE avec category + supplier
+
     @PostMapping("/{categoryId}/{supplierId}")
     public Product createWithCategoryAndSupplier(@PathVariable Long categoryId,
                                                  @PathVariable Long supplierId,
@@ -56,20 +56,20 @@ public class ProductController {
         return productRepository.save(product);
     }
 
-    // ✅ READ ALL
+
     @GetMapping
     public List<Product> getAll() {
         return productRepository.findAll();
     }
 
-    // ✅ READ ONE
+
     @GetMapping("/{id}")
     public Product getById(@PathVariable Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Product not found"));
     }
 
-    // ✅ UPDATE
+
     @PutMapping("/{id}")
     public Product update(@PathVariable Long id,
                           @RequestBody Product newProduct) {
@@ -84,7 +84,6 @@ public class ProductController {
         return productRepository.save(product);
     }
 
-    // ✅ DELETE
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         productRepository.deleteById(id);
